@@ -1,0 +1,54 @@
+/* ===== Halaman pembuka (sebelum landing page) ===== */
+.intro-body{margin:0;background:#fff;overflow-x:hidden}
+.intro{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+
+/* Foto */
+.intro-pic{position:absolute;inset:0;z-index:0;display:block}
+.intro-pic img{width:100%;height:100%;object-fit:cover;object-position:68% 40%;display:block;max-width:none}
+
+/* Navbar atas: logo + "Mitra Sumber Jaya" di bawahnya */
+.intro-nav{position:relative;z-index:3;padding:18px 32px;padding-top:max(18px,env(safe-area-inset-top))}
+.intro-logo{display:inline-flex;align-items:center;gap:10px}
+.intro-logo .logo-svg{width:44px;height:41px}
+.intro-logo .logo-txt{font-size:26px;letter-spacing:-.01em}
+.intro-logo .logo-sub{font-size:13px;margin-top:3px;color:#355a4e}
+
+/* Teks + tombol */
+.intro-card{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 32px 60px;max-width:640px;margin-left:clamp(0px,4vw,64px)}
+.intro-card h1{margin:0 0 18px;font-size:clamp(40px,4.6vw,64px);line-height:1.08;font-weight:800;font-style:italic;color:#0a4d3a;letter-spacing:-.02em}
+.intro-card h1 em{font-style:italic;color:#1f8a2e}
+.intro-card p{margin:0 0 30px;font-size:clamp(17px,1.6vw,22px);line-height:1.5;color:#163a33}
+.intro-btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:#17782b;color:#fff;font-weight:700;font-size:19px;padding:17px 44px;border-radius:999px;box-shadow:0 10px 24px rgba(23,120,43,.32);transition:transform .15s,box-shadow .15s,background .15s}
+.intro-btn:hover{background:#136a25;transform:translateY(-2px);box-shadow:0 14px 28px rgba(23,120,43,.38)}
+.intro-btn:active{transform:translateY(0)}
+
+/* PC: foto penuh, sisi kiri memudar putih agar teks terbaca */
+@media(min-width:768px){
+  .intro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.86) 26%,rgba(255,255,255,.45) 42%,rgba(255,255,255,0) 58%)}
+  .intro::after{content:"";position:absolute;left:0;right:0;top:0;height:140px;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+}
+
+/* Mobile: foto di atas, kartu putih membulat di bawah */
+@media(max-width:767px){
+  .intro{background:#fff}
+  .intro-pic{inset:0 0 auto 0;height:68vh;height:68dvh}
+  .intro-pic img{object-position:55% 22%}
+  .intro::after{content:"";position:absolute;left:0;right:0;top:0;height:110px;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,0))}
+  .intro-nav{padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top))}
+  .intro-logo .logo-svg{width:36px;height:34px}
+  .intro-logo .logo-txt{font-size:21px}
+  .intro-logo .logo-sub{font-size:11.5px}
+  .intro-card{flex:none;margin:auto 0 0;max-width:none;width:100%;align-items:center;text-align:center;
+    background:#fff;border-radius:30px 30px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 30px rgba(10,77,58,.12);min-height:34vh;min-height:34dvh;justify-content:center}
+  .intro-card h1{font-size:clamp(30px,8.4vw,38px);margin-bottom:12px}
+  .intro-card p{font-size:17px;margin-bottom:22px}
+  .intro-btn{width:100%;font-size:18px;padding:16px 24px}
+}
+@media(max-width:767px) and (max-height:640px){
+  .intro-pic{height:56vh;height:56dvh}
+  .intro-card h1{font-size:28px}
+}

@@ -1,0 +1,1 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="kmpG" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="118" y2="0"><stop offset="0" stop-color="#ee6a2c"/><stop offset=".45" stop-color="#f5961c"/><stop offset="1" stop-color="#f9d02e"/></linearGradient></defs></svg>
